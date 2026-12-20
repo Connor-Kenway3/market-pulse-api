@@ -1,7 +1,7 @@
 {
-  "name": "clean-text-api",
+  "name": "crypto-snapshot-api",
   "version": "1.0.0",
-  "description": "URL to clean text, $0.001 per call, paid with x402 in USDC on Base",
+  "description": "BTC ETH SOL BNB prices in one call, no input needed. $0.001 per call, USDC on Base via x402",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20" },

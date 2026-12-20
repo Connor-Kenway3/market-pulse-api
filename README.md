@@ -1,33 +1,29 @@
-# Clean Text API
+# Crypto Snapshot API
 
-URL in, clean text out. Built for AI agents that need to read a web page
-without the HTML around it.
+BTC, ETH, SOL and BNB prices in one call. No input needed, built for AI
+agents that just need to know what the market is doing right now.
 
-- **Endpoint:** `POST /extract` with `{"url": "https://example.com"}`
-- **Returns:** title, clean readable text (up to 20,000 characters), up to 50 links
+- **Endpoint:** `POST /prices` — empty body works
+- **Optional:** `{"symbols": ["BTC", "XRP", "DOGE"]}` for up to 10 other coins
+- **Returns:** price in USD, 24h change percent, 24h high, low and volume, plus a timestamp
 - **Price:** $0.001 per call, USDC on Base, paid with [x402](https://x402.org). No account, no API key.
-- Failed fetches are not charged — payment settles only after the page is read.
 
-Machine-readable: [`/openapi.json`](/openapi.json) and [`/.well-known/x402`](/.well-known/x402).
-
-## Example
-
-Unpaid calls get the price quote back:
-
-```
-$ curl -i -X POST https://<host>/extract -H 'content-type: application/json' \
-    -d '{"url":"https://example.com"}'
-HTTP/1.1 402 Payment Required
+```json
+{
+  "timestamp": "2026-12-20T07:43:00.000Z",
+  "source": "binance",
+  "prices": {
+    "BTC": { "price_usd": 46538.01, "change_24h_pct": -1.224, "high_24h": 47478, "low_24h": 46147.98, "volume_24h_usd": 583899143.68 },
+    "ETH": { "...": "..." }, "SOL": { "...": "..." }, "BNB": { "...": "..." }
+  }
+}
 ```
 
-Any x402 client (for example the `vapi` CLI) signs the $0.001 payment and
-retries automatically.
+Data comes from Binance public market data, with CoinGecko as fallback.
+If both are unreachable the call is not charged — payment settles only
+after the data is in hand.
 
-## Safety
-
-Only public http(s) pages. Private, internal and credentialed URLs are
-rejected, redirects are re-checked at every hop, and fetches are capped by
-time (8s) and size (1.5 MB).
+Machine-readable: `/openapi.json` and `/.well-known/x402`.
 
 ## Run it
 
