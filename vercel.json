@@ -1,6 +1,7 @@
 {
+  "functions": { "api/pulse.js": { "maxDuration": 30 } },
   "rewrites": [
-    { "source": "/prices", "destination": "/api/prices" },
+    { "source": "/pulse", "destination": "/api/pulse" },
     { "source": "/openapi.json", "destination": "/api/openapi" },
     { "source": "/.well-known/x402", "destination": "/api/wellknown" },
     { "source": "/", "destination": "/api/root" }

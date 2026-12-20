@@ -1,7 +1,7 @@
 {
-  "name": "crypto-snapshot-api",
+  "name": "market-pulse-api",
   "version": "1.0.0",
-  "description": "BTC ETH SOL BNB prices in one call, no input needed. $0.001 per call, USDC on Base via x402",
+  "description": "Whole crypto market in one call: Fear and Greed, top movers, BTC, gas. $0.001 via x402",
   "type": "module",
   "private": true,
   "engines": { "node": ">=20" },

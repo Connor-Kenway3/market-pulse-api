@@ -1,2 +1,2 @@
 import { handler } from "../lib/app.js";
-export default handler("prices");
+export default handler("pulse");
