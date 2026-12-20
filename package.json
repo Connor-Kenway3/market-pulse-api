@@ -1,0 +1,9 @@
+{
+  "name": "clean-text-api",
+  "version": "1.0.0",
+  "description": "URL to clean text, $0.001 per call, paid with x402 in USDC on Base",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}

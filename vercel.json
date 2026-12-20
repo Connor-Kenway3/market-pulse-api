@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    { "source": "/extract", "destination": "/api/extract" },
+    { "source": "/openapi.json", "destination": "/api/openapi" },
+    { "source": "/.well-known/x402", "destination": "/api/wellknown" },
+    { "source": "/", "destination": "/api/root" }
+  ]
+}
